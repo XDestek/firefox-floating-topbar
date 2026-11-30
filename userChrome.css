@@ -2,7 +2,7 @@
    BARRA SUPERIOR FLUTUANTE (SOBREPOSIÇÃO DIRETA)
    ========================================= */
 
-/* Fixa a barra no topo e aplica o recolhimento padrão fora de hover, foco, arraste ou menu aberto */
+/* Fixa a barra no topo e aplica o recolhimento padrão fora de hover, foco na URL, arraste ou menu aberto */
 #navigator-toolbox {
   position: fixed !important;
   top: 0 !important;
@@ -15,12 +15,16 @@
   transition: transform 0.2s ease, opacity 0.2s ease !important;
 }
 
-/* Exibe a barra e trava sua abertura durante hover, foco, movimento de abas ou menus abertos */
+/* Exibe a barra ao passar o mouse, digitar na barra de endereços, mover/arrastar arquivos/abas ou abrir menus reais */
 #navigator-toolbox:hover,
-#navigator-toolbox:focus-within,
+#navigator-toolbox:-moz-drag-over,
+#navigator-toolbox:has(#urlbar[focused="true"]),
+#navigator-toolbox:has(#urlbar[open="true"]),
 #navigator-toolbox:has(#tabbrowser-tabs[movingtab]),
-#navigator-toolbox:has(.tabbrowser-tab:active),
-#navigator-toolbox:has([open="true"]) {
+#navigator-toolbox:has(.tab-drop-indicator:not([hidden])),
+#navigator-toolbox:has(toolbarbutton[open="true"]),
+#navigator-toolbox:has(menupopup[open="true"]),
+#navigator-toolbox:has(panel[panelopen="true"]) {
   transform: translateY(0) !important;
   opacity: 1 !important;
 }
@@ -29,10 +33,14 @@
 @media (max-width: 1100px) {
   #navigator-toolbox,
   #navigator-toolbox:hover,
-  #navigator-toolbox:focus-within,
+  #navigator-toolbox:-moz-drag-over,
+  #navigator-toolbox:has(#urlbar[focused="true"]),
+  #navigator-toolbox:has(#urlbar[open="true"]),
   #navigator-toolbox:has(#tabbrowser-tabs[movingtab]),
-  #navigator-toolbox:has(.tabbrowser-tab:active),
-  #navigator-toolbox:has([open="true"]) {
+  #navigator-toolbox:has(.tab-drop-indicator:not([hidden])),
+  #navigator-toolbox:has(toolbarbutton[open="true"]),
+  #navigator-toolbox:has(menupopup[open="true"]),
+  #navigator-toolbox:has(panel[panelopen="true"]) {
     position: relative !important;
     transform: none !important;
     opacity: 1 !important;
